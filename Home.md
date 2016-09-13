@@ -1,1 +1,1 @@
-Welcome to the bits-service-ci wiki!
+[Troubleshooting the CI Pipeline](https://github.com/cloudfoundry-incubator/bits-service-ci/wiki/Troubleshooting-the-CI-Pipeline)
