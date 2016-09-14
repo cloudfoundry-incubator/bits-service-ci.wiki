@@ -1,3 +1,19 @@
+
+Internal Server Error from BOSH when deploying or uploading releases
+---------------------------------------------------------------------
+
+See https://github.com/cloudfoundry/bosh/issues/337
+
+Log into AWS BOSH director:
+
+    ssh vcap@bosh.bits.cf-app.com -i id_rsa_bosh
+
+Contents of `~/.ssh/id_rsa_bosh` is in Lastpass' "Flintstone BOSH-MICRO AWS" site.
+
+To free space on the director:
+    
+    bosh cleanup
+
 Integration tests in AWS environments:
 ---------------------------------------
 
