@@ -73,3 +73,12 @@ Deleting a deployment in bosh-lite often makes trouble. It's easier to just rede
     # undo changes from above
     bosh deploy --no-redact
     # bosh will create all VMs
+
+Set baremetal bosh-lite as target on local dev machine
+------------------------------------------------------
+
+    ssh root@10.155.248.181 -L 25555:192.168.50.4:25555
+
+In a second terminal
+
+    bosh target localhost:25555
