@@ -82,3 +82,8 @@ Set baremetal bosh-lite as target on local dev machine
 In a second terminal
 
     bosh target localhost:25555
+
+Almost all Diego CATs fail
+---------------------------
+
+It's possible the CI pipeline picked up a diego release (latest) that is not compatible with the cf-release (latest). In that case, the quickfix is to disable the corresponding diego release on https://flintstone.ci.cf-app.com/pipelines/bits-service/resources/diego-release-tarball. Then, manually make a deployment that uses the correct release, then delete the wrong release with `bosh delete release <the release>.
