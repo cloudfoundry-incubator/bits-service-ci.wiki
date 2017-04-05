@@ -8,15 +8,15 @@ See https://github.com/cloudfoundry/bosh/issues/337
     
   `bosh cleanup`
 
-# Integration tests in AWS environments:
+# Integration tests in AWS environments
 
-* Login with `bosh target https://bosh.bits.cf-app.com:25555`. User and password in LastPass in `ci config`.
+* [ssh into AWS BOSH director](bosh-interaction-with-AWS). 
+
+* Select the `acceptance_tests` instance.
 
 * Tail CATs logs:
 
   ```
-  bosh ssh --gateway_user vcap --gateway_identity_file ~/.ssh/id_rsa_bosh --gateway_host bosh.bits.cf-app.com
-  # Select acceptance_tests
   tail -f /var/vcap/sys/logs/acceptance_tests/acceptance_tests.log
   ```
 
