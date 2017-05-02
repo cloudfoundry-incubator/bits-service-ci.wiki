@@ -17,7 +17,7 @@ See https://github.com/cloudfoundry/bosh/issues/337
     HTTP 500:
     ```
 
-    Log into the director VM, move one of the blobstore storage folders from `/var/vcap/store/blobstore/store/` to another volume, symlink it back in its place and run `bosh cleanup`. When it finishes, move the folder back its original location.
+    Log into the director VM, move one of the blobstore storage folders from `/var/vcap/store/blobstore/store/` to another volume, symlink it back in its place and run `bosh cleanup`. When it finishes, move the folder back to its original location.
 
 ## Integration tests in AWS environments
 
