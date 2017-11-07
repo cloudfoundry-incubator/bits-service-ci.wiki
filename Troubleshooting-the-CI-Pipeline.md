@@ -4,7 +4,7 @@
 
 See https://github.com/cloudfoundry/bosh/issues/337
 
-* [Log into AWS BOSH director](bosh-interaction-with-AWS)
+* [SSH'ing into AWS VM](bosh-interaction-with-AWS)
 
 * Free space on the director:
     
