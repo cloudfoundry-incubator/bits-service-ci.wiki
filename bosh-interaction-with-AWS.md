@@ -8,17 +8,9 @@ User name and password can be found in LastPass as `ci config`.
 
 # `bosh ssh`
 
-SSH connections to bosh-managed VMs need to go through the director as `gateway_host`.
+SSH connections to bosh-managed VMs need to go through the director as jump-box. The following assumes that the private key (stored in Lastpass as "**flintstone-aws.pem**") is saved as `~/.ssh/flintstone-aws.pem`.
 
-* As a one-off, the following line will do for BOSH CLI v1:
-
-  ```
-  bosh ssh --gateway_user vcap --gateway_identity_file ~/.ssh/flintstone-aws.pem --gateway_host bosh.bits.cf-app.com
-  ```
-
-  This assumes that the private key (stored in Lastpass as "**Flintstone BOSH-MICRO AWS**") is saved as `~/.ssh/flintstone-aws.pem`.
-
-* For BOSH CLI v2 (see http://bosh.io/docs/cli-tunnel.html):
+* As a one-off with BOSH CLI v2 (see http://bosh.io/docs/cli-tunnel.html):
 
   ```
   ssh -4 -D 5000 -fNC jumpbox@bosh.bits.cf-app.com -i ~/.ssh/flintstone-aws.pem
@@ -26,7 +18,13 @@ SSH connections to bosh-managed VMs need to go through the director as `gateway_
   bosh -e aws -d cf ssh <instance-name>/<id>
   ```
 
-* If you interact with the AWS director more often, the following entry in `~/.ssh/config` is useful:
+* Same for BOSH CLI v1:
+
+  ```
+  bosh ssh --gateway_user vcap --gateway_identity_file ~/.ssh/flintstone-aws.pem --gateway_host bosh.bits.cf-app.com
+  ```
+
+  If you interact with the AWS director more often, the following entry in `~/.ssh/config` is useful:
 
   ```
   Host flintstone.aws
