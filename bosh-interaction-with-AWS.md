@@ -13,8 +13,7 @@ SSH connections to bosh-managed VMs need to go through the director as jump-box.
 * As a one-off with BOSH CLI v2 (see http://bosh.io/docs/cli-tunnel.html):
 
   ```
-  ssh -4 -D 5000 -fNC jumpbox@bosh.bits.cf-app.com -i ~/.ssh/flintstone-aws.pem
-  export BOSH_ALL_PROXY=socks5://localhost:5000
+  export BOSH_ALL_PROXY=ssh+socks5://jumpbox@bosh.bits.cf-app.com:22?private-key=~/.ssh/flintstone-aws.pem
   bosh -e aws -d cf ssh <instance-name>/<id>
   ```
 
